@@ -1,0 +1,16 @@
+[
+  { "id": "T01", "tarefa": "Entrevistar marketing, vendas e consultoria", "frente": "Processo", "horas": 6, "depende": [], "aceite": "Dado o processo atual, quando as três áreas leem o desenho, então concordam que é assim que acontece hoje" },
+  { "id": "T02", "tarefa": "Definir etapas, critérios de entrada e saída", "frente": "Processo", "horas": 6, "depende": ["T01"], "aceite": "Dado um negócio real, quando duas pessoas o classificam, então escolhem a mesma etapa" },
+  { "id": "T03", "tarefa": "Desenhar propriedades e de-para", "frente": "Dados", "horas": 8, "depende": ["T01"], "aceite": "Dado cada campo antigo, quando consultado, então tem destino ou motivo para não migrar" },
+  { "id": "T04", "tarefa": "Receber bases exportadas", "frente": "Cliente", "horas": 0, "depende": ["T03"], "aceite": "Dado o de-para, quando a base chega, então todas as colunas necessárias existem" },
+  { "id": "T05", "tarefa": "Configurar pipelines e regras de etapa", "frente": "CRM", "horas": 8, "depende": ["T02"], "aceite": "Dado um campo mínimo vazio, quando alguém move a etapa, então o CRM impede" },
+  { "id": "T06", "tarefa": "Configurar domínio de e-mail (SPF, DKIM e DMARC)", "frente": "CRM", "horas": 3, "depende": [], "aceite": "Dado um envio de teste, quando chega, então as três verificações passam" },
+  { "id": "T07", "tarefa": "Limpar e migrar em ambiente de teste", "frente": "Dados", "horas": 8, "depende": ["T04", "T05"], "aceite": "Dada a carga, quando conciliada, então quantidade e valor batem com a origem" },
+  { "id": "T08", "tarefa": "Importar descadastros e consentimento", "frente": "Dados", "horas": 3, "depende": ["T04"], "aceite": "Dado um contato descadastrado, quando um fluxo tenta enviar, então ele é barrado" },
+  { "id": "T09", "tarefa": "Construir rodízio de leads com prazo", "frente": "Automação", "horas": 6, "depende": ["T05"], "aceite": "Dado um lead sem dono, quando entra, então recebe dono e tarefa em até 5 minutos" },
+  { "id": "T10", "tarefa": "Construir nutrição", "frente": "Automação", "horas": 6, "depende": ["T06", "T08"], "aceite": "Dado quem pede contato, quando clica, então sai da nutrição e vira tarefa" },
+  { "id": "T11", "tarefa": "Montar Mapa da Carteira", "frente": "CRM", "horas": 8, "depende": ["T07"], "aceite": "Dada uma conta, quando aberta, então mostra o que contratou, o que está em aberto e o que falta oferecer" },
+  { "id": "T12", "tarefa": "Montar painéis", "frente": "CRM", "horas": 6, "depende": ["T07"], "aceite": "Dado o painel, quando a liderança lê, então responde às três perguntas combinadas" },
+  { "id": "T13", "tarefa": "Validar com usuários", "frente": "Adoção", "horas": 5, "depende": ["T09", "T10", "T11", "T12"], "aceite": "Dado o roteiro, quando cinco pessoas executam, então concluem sem ajuda" },
+  { "id": "T14", "tarefa": "Treinar por função e entrar em operação", "frente": "Adoção", "horas": 7, "depende": ["T13"], "aceite": "Dada a primeira semana, quando medida, então 80% dos negócios foram atualizados no CRM" }
+]

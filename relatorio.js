@@ -1,0 +1,11 @@
+'use strict';
+const tarefas = require('./backlog-exemplo.json');
+const { caminhoCritico, encaixar, mapaDaCarteira } = require('./planejar');
+const horas = tarefas.reduce((s, t) => s + t.horas, 0);
+console.log(`${tarefas.length} tarefas, ${horas} h. Caminho crítico:`, caminhoCritico(tarefas));
+const ver = (nome, op) => { const s = encaixar(tarefas, op); console.log(`\n${nome}: ${s.length} sprints`); console.table(s.map((x) => ({ ...x, tarefas: x.tarefas.join(' ') }))); };
+ver('A. Acelerado (30 h por sprint)', { capacidade: 30 });
+ver('B. Sustentável (18 h por sprint)', { capacidade: 18 });
+ver('A com 30% menos capacidade', { capacidade: 21 });
+ver('A com a base do cliente atrasada em duas sprints', { capacidade: 30, atraso: { T04: 3 } });
+console.log(mapaDaCarteira(['Diagnóstico', 'Implantação', 'Sustentação'], [{ linha: 'Diagnóstico', situacao: 'ganho' }, { linha: 'Implantação', situacao: 'perdido' }, { linha: 'Implantação', situacao: 'aberto' }], true));

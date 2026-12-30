@@ -1,0 +1,8 @@
+{
+  "name": "case-roadmap-crm-hubspot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Roadmap de implantação de HubSpot com caminho crítico, dois cenários e teste de estresse",
+  "engines": { "node": ">=20" },
+  "scripts": { "relatorio": "node relatorio.js", "test": "node --test planejar.test.js" }
+}
