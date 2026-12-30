@@ -22,7 +22,7 @@
 
 ## Caminho crítico
 
-48 das 80 horas estão em uma única sequência. Atrasar qualquer uma destas tarefas atrasa a entrega:
+48 das 80 horas estão em uma única sequência. Em horas de trabalho, ela define o prazo mínimo:
 
 ```mermaid
 flowchart LR
@@ -31,6 +31,8 @@ flowchart LR
   T06[Domínio de e-mail] --> T10[Nutrição] --> T13
   T04 --> T08[Descadastros] --> T10
 ```
+
+A espera pelas bases do cliente não consome horas do projeto, por isso não aparece nesse cálculo. Ela é tratada no teste de estresse, porque um atraso grande muda o caminho crítico.
 
 Automação e painel ficam fora dele. São o que costuma chamar atenção na reunião, e não são o que define a data.
 
